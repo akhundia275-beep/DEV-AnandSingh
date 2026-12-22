@@ -38,10 +38,10 @@ export function render(path) {
   )
   const preload =
     path === '/'
-      ? '<link rel="preload" as="image" href="' +
-        asset('hero/tandoori.webp') +
+      ? '<link rel="preload" as="image" type="image/avif" href="' +
+        asset('hero/tandoori.avif') +
         '" imagesrcset="' +
-        heroSet('tandoori') +
+        heroSet('tandoori', 'avif') +
         '" imagesizes="' +
         heroSizes +
         '" fetchpriority="high">'

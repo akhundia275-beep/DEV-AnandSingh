@@ -36,7 +36,14 @@ function DishGrid({ items, details, ...props }) {
             onClick={() => details(d)}
           >
             <span className="cover">
-              <img src={photo(d)} loading="lazy" decoding="async" alt={d.name} draggable="false" />
+              <img
+                src={photo(d)}
+                loading="lazy"
+                fetchPriority="low"
+                decoding="async"
+                alt={d.name}
+                draggable="false"
+              />
               <DietMark dish={d} />
             </span>
             <h4>{d.name}</h4>
@@ -206,27 +213,33 @@ function Hero({ selected, select, details, covered, ...props }) {
         {featured
           .filter((item) => item === dish || item === upcoming || loaded[item.id])
           .map((item) => (
-            <img
-              key={item.id}
-              src={asset('hero/' + item.id + '.webp')}
-              srcSet={heroSet(item.id)}
-              sizes={pages ? heroSizes : undefined}
-              data-slide={item.id}
-              ref={markReady}
-              onLoad={() => setLoaded((images) => ({ ...images, [item.id]: true }))}
-              onError={(event) => {
-                const img = event.currentTarget
-                img.removeAttribute('srcset')
-                if (img.getAttribute('src') !== photo(item)) img.src = photo(item)
-                else setLoaded((images) => ({ ...images, [item.id]: true }))
-              }}
-              alt={item.name}
-              aria-hidden={item !== dish}
-              data-visible={item === (loaded[dish.id] || !lastPhoto ? dish : lastPhoto)}
-              draggable="false"
-              fetchPriority={item === dish ? 'high' : 'low'}
-              decoding="async"
-            />
+            <picture key={item.id}>
+              {pages && <source type="image/avif" srcSet={heroSet(item.id, 'avif')} sizes={heroSizes} />}
+              <img
+                src={asset('hero/' + item.id + '.webp')}
+                srcSet={heroSet(item.id)}
+                sizes={pages ? heroSizes : undefined}
+                data-slide={item.id}
+                ref={markReady}
+                onLoad={() => setLoaded((images) => ({ ...images, [item.id]: true }))}
+                onError={(event) => {
+                  const img = event.currentTarget
+                  if (img.currentSrc.endsWith('.avif')) {
+                    img.parentElement.querySelector('source')?.removeAttribute('srcset')
+                    return
+                  }
+                  img.removeAttribute('srcset')
+                  if (img.getAttribute('src') !== photo(item)) img.src = photo(item)
+                  else setLoaded((images) => ({ ...images, [item.id]: true }))
+                }}
+                alt={item.name}
+                aria-hidden={item !== dish}
+                data-visible={item === (loaded[dish.id] || !lastPhoto ? dish : lastPhoto)}
+                draggable="false"
+                fetchPriority={item === dish ? 'high' : 'low'}
+                decoding="async"
+              />
+            </picture>
           ))}
       </button>
       <Embers paused={paused} />
@@ -392,7 +405,7 @@ function Menu({ savedPage, ...props }) {
           {categoryNames.map((name, i) => (
             <button key={name} aria-pressed={category === name} onClick={() => choose(i)}>
               <span>
-                <img src={iconPhoto(i)} loading="lazy" alt="" />
+                <img src={iconPhoto(i)} loading="lazy" fetchPriority="low" alt="" />
               </span>
               {name}
             </button>

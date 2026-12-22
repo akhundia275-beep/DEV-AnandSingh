@@ -1006,3 +1006,5 @@ dialog.categoryPicker {
     margin-top: 12px;
   }
 }
+
+.hero-pending #menu img[loading="lazy"] {display:none}

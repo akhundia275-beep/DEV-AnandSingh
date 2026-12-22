@@ -37,7 +37,10 @@ export function Welcome() {
     <div className="bbqOpening" aria-hidden="true">
       <div className="openingMark">
         <img
-          src={import.meta.env.BASE_URL + 'bbq-brothers-192.png'}
+          src={
+            import.meta.env.BASE_URL +
+            (import.meta.env.MODE === 'pages' ? 'brand.webp' : 'bbq-brothers-192.png')
+          }
           width="144"
           height="144"
           alt=""

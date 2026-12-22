@@ -3,10 +3,10 @@ export const asset = (file) => import.meta.env.BASE_URL + file
 export const service = 'https://bbq-brothers-noida.atomicaphid16.chatgpt.site'
 export const site = 'https://akhundia275-beep.github.io/DEV-AnandSingh/'
 export const heroSizes = '(max-width: 740px) min(100vw, 426px), 112vw'
-export const heroSet = (id) =>
+export const heroSet = (id, format = 'webp') =>
   pages
     ? [960, 1280, 1672]
-        .map((w) => asset('hero/' + id + (w === 1672 ? '' : '-' + w) + '.webp') + ' ' + w + 'w')
+        .map((w) => asset('hero/' + id + (w === 1672 ? '' : '-' + w) + '.' + format) + ' ' + w + 'w')
         .join(', ')
     : undefined
 

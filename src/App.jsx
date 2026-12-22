@@ -54,7 +54,12 @@ function Footer() {
     <footer className="siteFooter">
       <div className="footerRow">
         <div className="footerBrand">
-          <img src={asset('bbq-brothers-192.png')} width="62" height="62" alt="BBQ Brothers" />
+          <img
+            src={asset(pages ? 'brand.webp' : 'bbq-brothers-192.png')}
+            width="62"
+            height="62"
+            alt="BBQ Brothers"
+          />
           <div>
             <p>Grilled with love, served with pride.</p>
             <Link to="/contact">Sector 132, Noida · Near The Royale Palace Banquet</Link>
@@ -177,7 +182,7 @@ export function App() {
       <header className={pathname === '/' ? (inMenu ? 'overHero overMenu' : 'overHero') : undefined}>
         <div className="bar">
           <Link className="brand" to="/" onClick={() => toggle(false)}>
-            <img alt="" src={asset('bbq-brothers-192.png')} width="64" height="64" />
+            <img alt="" src={asset(pages ? 'brand.webp' : 'bbq-brothers-192.png')} width="64" height="64" />
             <span>
               BBQ <em>Brothers</em>
             </span>

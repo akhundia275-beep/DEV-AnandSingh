@@ -20,6 +20,18 @@ const template = (await readFile('docs/index.html', 'utf8'))
   .replace(/<title>.*?<\/title>/, '')
 const startup = `<script>
 (function(){
+  // Keep native lazy thumbnails below the fold out of the first image's network queue.
+  if (!location.hash && !window.scrollY) {
+    const html=document.documentElement
+    html.classList.add('hero-pending')
+    const resume=()=>html.classList.remove('hero-pending')
+    const ready=e=>{
+      if (e.target?.dataset?.slide) {resume();document.removeEventListener('load',ready,true)}
+    }
+    document.addEventListener('load',ready,true)
+    for(const event of ['scroll','pointerdown','wheel','touchmove','keydown']) addEventListener(event,resume,{passive:true,once:true})
+    setTimeout(resume,1250)
+  }
   if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return
   try {if (sessionStorage.getItem('bbq-welcome')) return; sessionStorage.setItem('bbq-welcome','seen')} catch {}
   const hide=()=>{document.documentElement.classList.remove('welcome');document.getElementById('intro')?.remove()}
@@ -81,7 +93,15 @@ const encode = (file, w, q) =>
     .webp({ quality: q, effort: 5, smartSubsample: true })
 for (const name of icons)
   await encode('menu/' + name + '.webp', 108, 84).toFile('docs/icons/' + name + '.webp')
+await encode('bbq-brothers-192.png', 192, 92).toFile('docs/brand.webp')
 for (const file of await readdir('public/hero')) {
+  for (const w of [960, 1280, 1672]) {
+    const target = file.replace('.webp', (w === 1672 ? '' : '-' + w) + '.avif')
+    await sharp('public/hero/' + file)
+      .resize({ width: w })
+      .avif({ quality: 65, effort: 4 })
+      .toFile('docs/hero/' + target)
+  }
   for (const w of [960, 1280])
     await encode('hero/' + file, w, 88).toFile('docs/hero/' + file.replace('.webp', '-' + w + '.webp'))
 }
