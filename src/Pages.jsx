@@ -5,6 +5,7 @@ import { Choice, Cloche, DietMark } from './controls'
 import { dishes, money, photo } from './menu'
 import { observeReveals } from './reveal'
 import './about.css'
+import { asset, pages, service } from './seo.js'
 
 function useRequest(endpoint) {
   const [busy, pending] = useState(false)
@@ -15,7 +16,7 @@ function useRequest(endpoint) {
     pending(true)
     fail('')
     try {
-      const res = await fetch('/api/' + endpoint, {
+      const res = await fetch((pages ? service : '') + '/api/' + endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -160,20 +161,20 @@ export function Cart({ cart, change, table, setTable, clear, details, receipt, s
 }
 
 const founders = [
-  { name: 'Rajeev Singh', role: 'Founder', portrait: '/people/rajeev-singh.webp' },
-  { name: 'Atul Sharma', role: 'Co-Founder', portrait: '/people/atul-sharma-standing.webp' },
+  { name: 'Rajeev Singh', role: 'Founder', portrait: asset('people/rajeev-singh.webp') },
+  { name: 'Atul Sharma', role: 'Co-Founder', portrait: asset('people/atul-sharma-standing.webp') },
 ]
 
 const managers = [
-  { name: 'Pawan Sharma', role: 'Junior Manager', src: '/people/pawan-sharma.webp' },
-  { name: 'Vishal Parashar', role: 'Manager', src: '/people/vishal-parashar.webp' },
+  { name: 'Pawan Sharma', role: 'Junior Manager', src: asset('people/pawan-sharma.webp') },
+  { name: 'Vishal Parashar', role: 'Manager', src: asset('people/vishal-parashar.webp') },
 ]
 
 const chefs = [
-  { name: 'Anil', role: 'Junior Chef', src: '/people/anil.webp' },
-  { name: 'Hariom', role: 'Main Chef', src: '/people/hariom.webp' },
-  { name: 'Brajmohan', role: 'Junior Chef', src: '/people/brajmohan.webp' },
-  { name: 'Dharampal', role: 'Main Chef', src: '/people/dharampal.webp' },
+  { name: 'Anil', role: 'Junior Chef', src: asset('people/anil.webp') },
+  { name: 'Hariom', role: 'Main Chef', src: asset('people/hariom.webp') },
+  { name: 'Brajmohan', role: 'Junior Chef', src: asset('people/brajmohan.webp') },
+  { name: 'Dharampal', role: 'Main Chef', src: asset('people/dharampal.webp') },
 ]
 
 function FloatingVegetables() {
@@ -192,11 +193,12 @@ function StaffFrame({ people, className }) {
   const [active, setActive] = useState(null)
   return (
     <div className={`staffFrame ${className}`}>
-      {people.map(({ src, name, role }) => (
+      {people.map(({ src, name, role }, position) => (
         <button
           key={name}
           type="button"
           className="staffPortrait"
+          data-position={position}
           aria-label={name}
           aria-description={role}
           aria-pressed={active === name}
@@ -215,7 +217,7 @@ function StaffFrame({ people, className }) {
             if (event.key === 'Escape') setActive(null)
           }}
         >
-          <img src={src} alt="" loading="lazy" />
+          <img src={src} alt={name + ', ' + role} loading="lazy" decoding="async" />
           <span className="staffName">
             <span>{name}</span>
             <small>{role}</small>
@@ -232,9 +234,9 @@ export function About() {
   useLayoutEffect(
     () =>
       observeReveals(story.current, '.founders > h2, .founder, .hosts section, .staffPortrait', {
-        delay: 90,
-        stagger: 120,
-        maxDelay: 930,
+        delay: 20,
+        stagger: 48,
+        maxDelay: 180,
         threshold: 0.12,
       }),
     [],
@@ -267,7 +269,10 @@ export function About() {
         </div>
         <img
           className="room"
-          src="/restaurant.webp"
+          src={asset('restaurant.webp')}
+          fetchPriority="high"
+          width="870"
+          height="1305"
           alt="BBQ Brothers dining room with candlelit tables and sandstone arches"
         />
       </section>

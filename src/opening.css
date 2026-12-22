@@ -10,7 +10,7 @@
   gap: 20px;
   background: radial-gradient(ellipse at center, #542008, #24100a 46%, #140b08);
   color: #ffedcd;
-  animation: serve 400ms 980ms ease-in-out forwards;
+  animation: serve 180ms 340ms ease-in-out forwards;
 }
 .openingMark {
   position: relative;
@@ -21,12 +21,12 @@
   width: 100%;
   height: auto;
   filter: drop-shadow(0 5px 20px #ff7b194d);
-  animation: grillToss 840ms var(--easing) both;
+  animation: grillToss 390ms var(--easing) both;
 }
 .openingMark svg {
   margin: 4% 0 0 -15%;
   width: 130%;
-  animation: lightGrill 300ms var(--easing) both;
+  animation: lightGrill 180ms var(--easing) both;
 }
 .openingMark .kindle {
   transform-box: fill-box;
@@ -107,3 +107,5 @@
     display: none;
   }
 }
+
+html:not(.welcome) #intro { display:none }

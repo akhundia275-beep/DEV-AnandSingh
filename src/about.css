@@ -104,13 +104,13 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .founder[data-reveal='shown'] .founderPortrait {
-    animation: openPortrait 1.05s var(--easing) var(--delay) backwards;
+    animation: openPortrait 0.52s var(--easing) var(--delay) backwards;
   }
   .founder[data-reveal='shown'] img {
-    animation: settlePortrait 1.55s var(--easing) var(--delay) backwards;
+    animation: settlePortrait 0.7s var(--easing) var(--delay) backwards;
   }
   .founder[data-reveal='shown'] figcaption {
-    animation: liftCaption 0.8s var(--easing) calc(var(--delay) + 0.28s) backwards;
+    animation: liftCaption 0.42s var(--easing) calc(var(--delay) + 0.1s) backwards;
   }
 }
 @keyframes openPortrait {
@@ -189,7 +189,7 @@
   text-underline-offset: 4px;
 }
 .story [data-reveal='shown'] {
-  animation-duration: 0.9s;
+  animation-duration: 0.48s;
   animation-timing-function: cubic-bezier(0.18, 0.78, 0.22, 1);
 }
 .staffFrame {
@@ -252,7 +252,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .managerGroup .staffPortrait[data-reveal='shown'] {
     animation-name: uncoverManager;
-    animation-duration: 1.05s;
+    animation-duration: 0.55s;
   }
   .managerGroup button:last-child {
     --curtain: inset(0 90% 0 0 round 26px);

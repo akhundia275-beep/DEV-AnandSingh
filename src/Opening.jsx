@@ -23,17 +23,26 @@ export function Opening() {
     const dismiss = () => show(false)
     const events = ['keydown', 'pointerdown', 'wheel', 'touchmove']
     events.forEach((type) => window.addEventListener(type, dismiss, { passive: true }))
-    const timeout = window.setTimeout(dismiss, 1600)
+    const timeout = window.setTimeout(dismiss, 720)
     return () => {
       clearTimeout(timeout)
       events.forEach((type) => window.removeEventListener(type, dismiss))
     }
   }, [visible])
   if (!visible) return null
+  return <Welcome />
+}
+export function Welcome() {
   return (
     <div className="bbqOpening" aria-hidden="true">
       <div className="openingMark">
-        <img src="/bbq-brothers-192.png" width="144" height="144" alt="" fetchPriority="high" />
+        <img
+          src={import.meta.env.BASE_URL + 'bbq-brothers-192.png'}
+          width="144"
+          height="144"
+          alt=""
+          fetchPriority="high"
+        />
         <svg viewBox="0 0 220 100" fill="none">
           <defs>
             <linearGradient id="coalGlow" x2="0" y2="1">

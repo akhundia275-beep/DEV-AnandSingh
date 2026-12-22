@@ -7,7 +7,7 @@ import { resolve } from 'node:path'
 
 const { app, db } = createApp({ dbPath: ':memory:' })
 app.use(express.static('dist', { redirect: false }))
-app.get(['/', '/menu', '/cart', '/contact', '/about'], (req, res) => res.sendFile(resolve('dist/index.html')))
+app.get(['/', '/menu', '/cart', '/contact', '/about'], (req, res) => res.sendFile('index.html', { root: resolve('dist') }))
 const server = app.listen(0, '127.0.0.1')
 await once(server, 'listening')
 const url = 'http://127.0.0.1:' + server.address().port
@@ -28,14 +28,14 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
     }
     await page.goto(url + '/?table=03')
-    assert.equal(await page.title(), 'BBQ Brothers')
+    assert.match(await page.title(), /BBQ Brothers.*Sector 132, Noida/)
     await page.locator('.hero h1').waitFor()
     const opening = page.locator('.bbqOpening')
     await opening.waitFor()
     assert.equal(await opening.evaluate((el) => getComputedStyle(el).pointerEvents), 'none')
     assert.equal(await opening.locator('.kindle').count(), 5)
     assert.equal(await page.locator('.hero img').count(), 1)
-    assert.equal(await page.locator('#menu img[src]').count(), 0)
+    assert.equal(await page.locator('#menu article img[src]').count(), 55)
     if (width === 390) await page.touchscreen.tap(8, 8)
     await opening.waitFor({ state: 'detached', timeout: 2500 })
     const fonts = await page.evaluate(async () => {

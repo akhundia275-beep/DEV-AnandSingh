@@ -1,8 +1,8 @@
-// Reveal newly mounted items only when they clear the phone's navigation bar.
+// Begin the stagger just before cards reach the visible area.
 export function observeReveals(
   container,
   selector,
-  { delay = 0, stagger = 55, threshold = 0, maxDelay = 220 } = {},
+  { delay = 0, stagger = 32, threshold = 0, maxDelay = 110 } = {},
 ) {
   if (!window.IntersectionObserver) return
   const dockHeight = document.querySelector('.dock')?.offsetHeight || 0
@@ -11,12 +11,13 @@ export function observeReveals(
       let index = 0
       for (const { target, isIntersecting, intersectionRatio } of entries) {
         if (!isIntersecting || intersectionRatio < threshold) continue
-        target.style.setProperty('--delay', Math.min(delay + index++ * stagger, maxDelay) + 'ms')
+        const position = target.dataset.position ?? index++
+        target.style.setProperty('--delay', Math.min(delay + position * stagger, maxDelay) + 'ms')
         target.dataset.reveal = 'shown'
         observer.unobserve(target)
       }
     },
-    { rootMargin: '0px 0px -' + dockHeight + 'px 0px', threshold },
+    { rootMargin: '0px 0px ' + (150 - dockHeight) + 'px 0px', threshold },
   )
   for (const item of container.querySelectorAll(selector)) {
     if (item.dataset.reveal === 'shown') continue

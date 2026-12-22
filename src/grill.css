@@ -154,13 +154,12 @@ header {
   pointer-events: none;
 }
 .words {
-  animation: revealDish 0.72s var(--easing);
+  animation: revealDish 0.36s var(--easing);
 }
 @keyframes revealDish {
   from {
     opacity: 0;
-    transform: translateY(34px) scale(0.985);
-    filter: blur(8px);
+    transform: translateY(14px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -173,7 +172,7 @@ header {
     opacity: 0;
   }
   [data-reveal='shown'] {
-    animation: revealDish 0.62s var(--easing) var(--delay) backwards;
+    animation: revealDish 0.34s var(--easing) var(--delay) backwards;
   }
 }
 .words h1 {

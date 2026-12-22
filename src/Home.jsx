@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Check, ChevronDown, Heart, LayoutGrid, Search, X, ScrollText } from 'lucide-react'
 import { Choice, Dialog, DietMark, dietLabel, Favorite, Embers, Price } from './controls'
 import { dishes, findDish, photo, money, categories } from './menu'
+import { asset, pages, heroSet, heroSizes } from './seo.js'
 import { observeReveals } from './reveal'
 
 const featured = ['tandoori', 'fish-tikka', 'mutton-dum', 'momos', 'mutton-seekh'].map(findDish)
@@ -21,7 +22,8 @@ const icons = [
   'samosa',
   'mojito',
 ]
-function DishGrid({ items, details, loadPhotos, ...props }) {
+const iconPhoto = (i) => (pages ? asset('icons/' + icons[i] + '.webp') : photo(findDish(icons[i])))
+function DishGrid({ items, details, ...props }) {
   return (
     <div className="grid">
       {items.map((d) => (
@@ -34,7 +36,7 @@ function DishGrid({ items, details, loadPhotos, ...props }) {
             onClick={() => details(d)}
           >
             <span className="cover">
-              <img src={loadPhotos ? photo(d) : undefined} loading="lazy" alt="" draggable="false" />
+              <img src={photo(d)} loading="lazy" decoding="async" alt={d.name} draggable="false" />
               <DietMark dish={d} />
             </span>
             <h4>{d.name}</h4>
@@ -61,13 +63,22 @@ function Hero({ selected, select, details, covered, ...props }) {
   const dish = featured[selected]
   const hero = useRef(null)
   const [visible, setVisible] = useState(false)
-  const [reduce, setReduce] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [reduce, setReduce] = useState(
+    () => !import.meta.env.SSR && matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
   const [pressed, setPressed] = useState(false)
   const [ordering, setOrdering] = useState(false)
   const [keyboardFocus, setKeyboardFocus] = useState(false)
   const [loaded, setLoaded] = useState({})
   const [lastPhoto, setLastPhoto] = useState(null)
   const [upcoming, setUpcoming] = useState(null)
+  // The browser may finish downloading the preloaded slide before hydration.
+  const markReady = (img) => {
+    if (img?.complete && img.naturalWidth && !loaded[img.dataset.slide]) {
+      const id = img.dataset.slide
+      setLoaded((current) => (current[id] ? current : { ...current, [id]: true }))
+    }
+  }
   const paused = covered || !visible
   const autoplay = Boolean(loaded[dish.id]) && !(paused || pressed || ordering || keyboardFocus || reduce)
   const title = dish.name.split(' ')
@@ -81,7 +92,7 @@ function Hero({ selected, select, details, covered, ...props }) {
   // Warm just the next slide after the current one has settled.
   useEffect(() => {
     if (!autoplay) return
-    const timer = setTimeout(() => setUpcoming(featured[(selected + 1) % featured.length]), 3000)
+    const timer = setTimeout(() => setUpcoming(featured[(selected + 1) % featured.length]), 950)
     return () => clearTimeout(timer)
   }, [autoplay, selected])
   useEffect(() => {
@@ -197,10 +208,15 @@ function Hero({ selected, select, details, covered, ...props }) {
           .map((item) => (
             <img
               key={item.id}
-              src={'/hero/' + item.id + '.webp'}
+              src={asset('hero/' + item.id + '.webp')}
+              srcSet={heroSet(item.id)}
+              sizes={pages ? heroSizes : undefined}
+              data-slide={item.id}
+              ref={markReady}
               onLoad={() => setLoaded((images) => ({ ...images, [item.id]: true }))}
               onError={(event) => {
                 const img = event.currentTarget
+                img.removeAttribute('srcset')
                 if (img.getAttribute('src') !== photo(item)) img.src = photo(item)
                 else setLoaded((images) => ({ ...images, [item.id]: true }))
               }}
@@ -217,6 +233,7 @@ function Hero({ selected, select, details, covered, ...props }) {
       <div className="intro">
         <div className="words" key={dish.id} aria-live={autoplay ? 'off' : 'polite'}>
           <h1>
+            <span className="srOnly">BBQ Brothers in Sector 132, Noida · </span>
             {first} <em>{title.join(' ')}</em>
           </h1>
           <div className="flourish">
@@ -298,7 +315,7 @@ function CategoryPicker({ category, choose }) {
                 }}
               >
                 <span>
-                  <img src={photo(findDish(icons[i]))} alt="" />
+                  <img src={iconPhoto(i)} alt="" />
                   {name === category && <Check size={14} aria-hidden="true" />}
                 </span>
                 {categoryLabel(name)}
@@ -313,19 +330,6 @@ function CategoryPicker({ category, choose }) {
 
 function Menu({ savedPage, ...props }) {
   const menu = useRef(null)
-  const [loadPhotos, setLoadPhotos] = useState(() => Boolean(location.hash))
-  useEffect(() => {
-    if (loadPhotos) return
-    // Avoid the browser's long lazy-loading window fetching menu photos over the hero.
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setLoadPhotos(true)
-      },
-      { rootMargin: '0px 0px -1px 0px' },
-    )
-    observer.observe(menu.current)
-    return () => observer.disconnect()
-  }, [loadPhotos])
   const [category, filter] = useState('All')
   const [search, setSearch] = useState('')
   const searchInput = useRef(null)
@@ -388,7 +392,7 @@ function Menu({ savedPage, ...props }) {
           {categoryNames.map((name, i) => (
             <button key={name} aria-pressed={category === name} onClick={() => choose(i)}>
               <span>
-                <img src={loadPhotos ? photo(findDish(icons[i])) : undefined} loading="lazy" alt="" />
+                <img src={iconPhoto(i)} loading="lazy" alt="" />
               </span>
               {name}
             </button>
@@ -396,7 +400,7 @@ function Menu({ savedPage, ...props }) {
         </div>
       </div>
       <div className="filters">
-        <a className="poster" href="/menu-poster.webp" target="_blank" rel="noreferrer">
+        <a className="poster" href={asset('menu-poster.webp')} target="_blank" rel="noreferrer">
           <ScrollText size={17} />
           Original menu
         </a>
@@ -418,7 +422,7 @@ function Menu({ savedPage, ...props }) {
           items.length > 0 && (
             <section key={section} className="dishGroup">
               <h3>{section}</h3>
-              <DishGrid items={items} loadPhotos={loadPhotos} {...props} />
+              <DishGrid items={items} {...props} />
             </section>
           )
         )

@@ -1,6 +1,6 @@
 # BBQ Brothers
 
-[Open the restaurant website](https://akhundia275-beep.github.io/DEV-AnandSingh/) · [Menu](https://akhundia275-beep.github.io/DEV-AnandSingh/#menu) · [Contact](https://akhundia275-beep.github.io/DEV-AnandSingh/#contact)
+[Open the restaurant website](https://akhundia275-beep.github.io/DEV-AnandSingh/) · [Menu](https://akhundia275-beep.github.io/DEV-AnandSingh/#menu) · [Contact](https://akhundia275-beep.github.io/DEV-AnandSingh/contact/)
 
 A React menu for BBQ Brothers in Sector 132, Noida. Browse 55 dishes, save favourites, try a table order and find the restaurant on Google Maps. Prices are illustrative. Demo orders do not trigger payments or food preparation.
 
@@ -18,6 +18,8 @@ Open http://127.0.0.1:5173/ or append `?table=03` to preview a table QR code. Us
 
 ## Hosting
 
-GitHub Pages serves the `docs/` directory on `main`. It embeds the [live restaurant app](https://bbq-brothers-noida.atomicaphid16.chatgpt.site/) so the contact and demo order forms stay connected to the hosted API. Changes to React or the server require a separate application deployment. Change the embedded URL before using this project for another restaurant.
+GitHub Pages serves the generated `docs/` folder from `main`. Run `npm run build:pages` after changes and commit the generated pages with the source. This replaces the generated directory and renders HTML for the home, about, contact and cart routes. Sharp generates smaller display copies from the originals in `public/`. The sitemap lists the three indexable routes.
+
+The contact and demo order forms on GitHub Pages use the hosted BBQ Brothers API. The server accepts those requests from the configured GitHub Pages origin. Update the origin, API URL and site metadata before hosting on a different account.
 
 The application source is in `src/`, static assets are in `public/`, and `server.js` and `api.js` provide the local server. Keep database files, credentials and customer records out of source control.

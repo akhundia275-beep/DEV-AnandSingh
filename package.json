@@ -12,7 +12,8 @@
     "start": "node server.js",
     "test": "node --test",
     "inbox": "node inbox.js",
-    "test:browser": "node tests/browser.mjs"
+    "test:browser": "node tests/browser.mjs",
+    "build:pages": "node build-pages.mjs && node tests/pages.mjs"
   },
   "dependencies": {
     "@fontsource-variable/urbanist": "^5.3.1",
@@ -31,6 +32,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
     "vite": "^8.4.4"
   }
 }

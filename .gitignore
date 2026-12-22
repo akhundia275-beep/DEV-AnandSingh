@@ -12,3 +12,5 @@ archive/
 docs/*.jpg
 docs/*.png
 *.log
+
+!docs/bbq-brothers-*.png

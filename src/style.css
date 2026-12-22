@@ -1151,3 +1151,6 @@ form.detailBody {
     scroll-behavior: auto !important;
   }
 }
+
+.srOnly {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.footerBrand a {font-size:14px;line-height:1.4;}

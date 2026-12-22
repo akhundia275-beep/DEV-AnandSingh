@@ -194,6 +194,6 @@ export const dishes = Object.entries(sections).flatMap(([category, rows]) =>
   })),
 )
 export const findDish = (id) => dishes.find((d) => d.id === id)
-export const photo = (dish) => '/menu/' + dish.id + '.webp'
+export const photo = (dish) => (import.meta.env?.BASE_URL || '/') + 'menu/' + dish.id + '.webp'
 export const money = (n) => '₹' + n.toLocaleString('en-IN')
 export const tablePattern = /^(0?[1-9]|[1-9]\d)$/
