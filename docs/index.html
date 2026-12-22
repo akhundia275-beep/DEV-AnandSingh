@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore the BBQ Brothers menu, meet the team and find the restaurant in Sector 132, Noida.">
+    <meta name="theme-color" content="#ffffff">
+    <title>BBQ Brothers | Noida Sector 132</title>
+    <link rel="preconnect" href="https://bbq-brothers-noida.atomicaphid16.chatgpt.site">
+    <link rel="icon" href="./bbq-brothers-64.png">
+    <style>
+      body {margin:0;background:white;font:16px system-ui}
+      iframe {display:block;width:100%;height:100vh;height:100dvh;border:0}
+    </style>
+  </head>
+  <body>
+    <noscript><a href="https://bbq-brothers-noida.atomicaphid16.chatgpt.site/">Open BBQ Brothers</a></noscript>
+    <iframe title="BBQ Brothers restaurant" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <script>
+      const restaurant = new URL('https://bbq-brothers-noida.atomicaphid16.chatgpt.site/')
+      const table = new URLSearchParams(location.search).get('table')
+      if (/^(0?[1-9]|[1-9]\d)$/.test(table)) restaurant.searchParams.set('table', table)
+      if (['#menu','#saved'].includes(location.hash)) restaurant.hash = location.hash
+      if (['#contact','#about','#cart'].includes(location.hash)) restaurant.pathname = '/' + location.hash.slice(1)
+      document.querySelector('iframe').src = restaurant.href
+    </script>
+  </body>
+</html>

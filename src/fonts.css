@@ -1,0 +1,57 @@
+/* Gilroy Light and ExtraBold are the two free cuts from the designer.
+   For the other cuts, try the installed face before the bundled Urbanist fallback. */
+@font-face {
+  font-family: Gilroy;
+  src: url('./fonts/Gilroy-Light.woff2') format('woff2');
+  font-weight: 200;
+  font-display: swap;
+}
+@font-face {
+  font-family: Gilroy;
+  src: local('Gilroy Regular'), local('Gilroy-Regular');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Gilroy;
+  src: local('Gilroy Medium'), local('Gilroy-Medium');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Gilroy;
+  src: local('Gilroy SemiBold'), local('Gilroy-SemiBold');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Gilroy;
+  src: url('./fonts/Gilroy-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  font-family: Gilroy, 'Urbanist Variable', Arial, 'Helvetica Neue', sans-serif;
+  --tracking: -0.025em;
+  --display-tracking: -0.3px;
+  --semibold: 600;
+  --emphasis: 800;
+}
+body,
+button,
+input,
+textarea,
+a,
+small,
+label,
+p,
+span,
+strong,
+b {
+  letter-spacing: var(--tracking);
+}
+strong,
+b {
+  font-weight: var(--emphasis);
+}

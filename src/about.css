@@ -1,0 +1,503 @@
+.story h1 em {
+  display: inline-block;
+}
+.story .kitchen {
+  gap: clamp(36px, 5vw, 80px);
+  min-height: min(72vh, 780px);
+}
+.story .room {
+  aspect-ratio: 1.08;
+  max-height: 660px;
+  object-fit: cover;
+}
+.story .vegSpecials {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 24px;
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  color: #28583a;
+}
+.story .vegSpecials + p {
+  margin: 8px 0 0;
+}
+.founders {
+  margin: clamp(44px, 6vw, 96px) auto 0;
+  text-align: center;
+}
+:is(.founders, .hosts section) > h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24em;
+  font-size: clamp(28px, 4vw, 48px);
+  letter-spacing: var(--display-tracking);
+}
+:is(.founders, .hosts section) > h2::before,
+:is(.founders, .hosts section) > h2::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  margin-inline: 0.35em;
+  background: linear-gradient(to right, transparent, #c29a60a3);
+}
+:is(.founders, .hosts section) > h2::after {
+  transform: scaleX(-1);
+}
+.portraits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1020px;
+  margin-inline: auto;
+  margin-top: clamp(25px, 3vw, 46px);
+  gap: clamp(24px, 4vw, 64px);
+}
+.founder {
+  margin: 0;
+}
+.founderPortrait {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 4/5;
+  background: #ece0d2;
+  border-radius: 26px;
+  box-shadow: 0 10px 32px #4d301317;
+}
+.founderPortrait::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid #fff1cb7d;
+  border-radius: 17px;
+  pointer-events: none;
+}
+.founder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  transform-origin: 50% 32%;
+}
+.founder h3 {
+  margin: 20px 0 9px;
+  color: var(--olive);
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: var(--emphasis);
+}
+.founder figcaption span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #a44510;
+  font-weight: var(--semibold);
+}
+.founder figcaption span::before,
+.founder figcaption span::after {
+  content: '';
+  width: clamp(18px, 3vw, 42px);
+  height: 1px;
+  background: #bf9053;
+  transform: scaleX(0.65);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .founder[data-reveal='shown'] .founderPortrait {
+    animation: openPortrait 1.05s var(--easing) var(--delay) backwards;
+  }
+  .founder[data-reveal='shown'] img {
+    animation: settlePortrait 1.55s var(--easing) var(--delay) backwards;
+  }
+  .founder[data-reveal='shown'] figcaption {
+    animation: liftCaption 0.8s var(--easing) calc(var(--delay) + 0.28s) backwards;
+  }
+}
+@keyframes openPortrait {
+  from {
+    clip-path: inset(14% 4% 0 round 26px);
+  }
+  to {
+    clip-path: inset(0 round 26px);
+  }
+}
+@keyframes settlePortrait {
+  from {
+    scale: 1.105;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes liftCaption {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .founder img {
+    transition: transform 1s var(--easing);
+  }
+  .founder figcaption span::before,
+  .founder figcaption span::after {
+    transition: transform 0.65s var(--easing);
+  }
+  .founder:hover img {
+    transform: scale(1.045);
+  }
+  .founder:hover figcaption span::before,
+  .founder:hover figcaption span::after {
+    transform: scaleX(1);
+  }
+}
+.hosts {
+  display: grid;
+  max-width: 1020px;
+  margin: clamp(48px, 6vw, 96px) auto 0;
+  gap: clamp(44px, 6vw, 80px);
+  text-align: center;
+}
+.hosts section {
+  min-width: 0;
+}
+.story .hosts p {
+  margin: 14px auto 0;
+  max-width: min(92%, 48ch);
+  text-wrap: balance;
+}
+.hosts .textLink {
+  width: max-content;
+  margin: 14px auto clamp(20px, 3vw, 36px);
+  color: #a83d07;
+}
+.chefSection {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: clamp(18px, 3vw, 36px);
+  padding-top: clamp(28px, 4.5vw, 60px);
+  background: radial-gradient(ellipse at 48% 15%, #fffaf0, #ffedd5 65%, #ffdbad);
+}
+.chefSection h2,
+.story .chefSection p {
+  max-width: min(70%, 48ch);
+  margin-inline: auto;
+}
+.hosts .textLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.story [data-reveal='shown'] {
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.18, 0.78, 0.22, 1);
+}
+.staffFrame {
+  display: flex;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+}
+.managerGroup {
+  gap: clamp(10px, 3vw, 36px);
+  max-width: 880px;
+  margin: auto;
+}
+.chefGroup {
+  aspect-ratio: 1.9;
+  padding-inline: 4%;
+}
+.staffPortrait {
+  position: relative;
+  flex: 1;
+  outline-offset: -4px;
+}
+.staffPortrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  transform-origin: center bottom;
+  transition: transform 0.7s var(--easing);
+}
+.managerGroup .staffPortrait {
+  overflow: clip;
+  aspect-ratio: 4/5;
+  background: #5b311b;
+  border-radius: clamp(14px, 2vw, 26px);
+  box-shadow: 0 10px 32px #4d301317;
+}
+.managerGroup img {
+  object-fit: cover;
+  transform-origin: 25% 30%;
+}
+.managerGroup button:last-child img {
+  transform-origin: 75% 30%;
+}
+.managerGroup .staffName {
+  font-size: clamp(15px, 2.5vw, 32px);
+  padding: 22% 3% 7%;
+  background: linear-gradient(transparent, #170b03ed);
+}
+.managerGroup small {
+  display: block;
+  color: #ffdfab;
+  font-size: clamp(11px, 1.2vw, 16px);
+  margin-top: 4px;
+  font-weight: var(--semibold);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .managerGroup .staffPortrait[data-reveal='shown'] {
+    animation-name: uncoverManager;
+    animation-duration: 1.05s;
+  }
+  .managerGroup button:last-child {
+    --curtain: inset(0 90% 0 0 round 26px);
+  }
+}
+@keyframes uncoverManager {
+  from {
+    clip-path: var(--curtain, inset(0 0 0 90% round 26px));
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    clip-path: inset(0 round 26px);
+    opacity: 1;
+    transform: none;
+  }
+}
+.chefGroup img {
+  width: 155%;
+  height: 94%;
+  left: 50%;
+  translate: -50% 0;
+  right: auto;
+  top: auto;
+}
+.chefGroup .staffPortrait:nth-of-type(odd) img {
+  height: 90%;
+}
+.chefGroup .staffPortrait:active {
+  transform: none;
+}
+/* Keep each chest badge in front of the next chef's sleeve. */
+.chefGroup .staffPortrait:first-of-type img {
+  z-index: 3;
+}
+.chefGroup .staffPortrait:nth-of-type(2) img {
+  z-index: 2;
+}
+.chefGroup .staffPortrait:nth-of-type(3) img {
+  z-index: 1;
+}
+.staffPortrait[aria-pressed='true'] img {
+  transform: scale(1.045);
+}
+.staffName {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, #201508de);
+  padding: 15% 5% 6%;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.2;
+  font-weight: var(--emphasis);
+  color: white;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.32s ease,
+    transform 0.48s var(--easing);
+}
+.chefGroup .staffName {
+  z-index: 4;
+  inset: auto auto 4% 50%;
+  translate: -50% 0;
+  border-radius: 12px;
+  padding: 0.4em 0.75em;
+  font-size: clamp(12px, 1.35vw, 16px);
+  background: #342211f2;
+  box-shadow: 0 4px 14px #4d230d30;
+  white-space: nowrap;
+  pointer-events: none;
+  transition-duration: 0.14s, 0.35s;
+}
+.chefGroup .staffName small {
+  display: block;
+  margin-top: 2px;
+  color: #ffda9d;
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: var(--semibold);
+}
+@media (max-width: 400px) {
+  .chefGroup .staffName {
+    padding: 0.3em 0.6em;
+  }
+  .chefGroup .staffPortrait:last-child .staffName {
+    left: 40%;
+  }
+}
+.staffPortrait[aria-pressed='true'] .staffName {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 60ms;
+}
+.staffHint {
+  position: absolute;
+  bottom: 5%;
+  right: 5%;
+  width: clamp(24px, 13%, 34px);
+  height: auto;
+  padding: 5px;
+  border-radius: 50%;
+  background: #fffef4c9;
+  color: #493b25;
+  transition:
+    transform 0.45s var(--easing),
+    opacity 0.25s;
+}
+.staffPortrait[aria-pressed='true'] .staffHint {
+  transform: rotate(90deg) scale(0.7);
+  opacity: 0;
+}
+.staffGarden {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.staffGarden span {
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 1;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  background: url('/people/vegetables.webp') var(--cell) / 300% 300% no-repeat;
+  filter: drop-shadow(2px 8px 6px #81390526);
+  animation: floatIngredient 5.6s ease-in-out infinite alternate;
+}
+.staffGarden span:nth-child(even) {
+  animation-direction: alternate-reverse;
+  animation-duration: 6.8s;
+}
+.staffGarden span:nth-child(3n) {
+  animation-delay: -3.4s;
+}
+.staffGarden span:nth-child(3n + 1) {
+  animation-delay: -1.6s;
+}
+.chilli {
+  --cell: 0% 0%;
+  --size: 10%;
+  --x: 9%;
+  --y: 16%;
+}
+.basil {
+  --cell: 50% 0%;
+  --size: 5%;
+  --x: 50%;
+  --y: 42%;
+}
+.tomato {
+  --cell: 100% 0%;
+  --size: 9%;
+  --x: 96%;
+  --y: 48%;
+}
+.onion {
+  --cell: 0% 50%;
+  --size: 5.6%;
+  --x: 27%;
+  --y: 51%;
+}
+.lime {
+  --cell: 50% 50%;
+  --size: 8%;
+  --x: 88%;
+  --y: 13%;
+  rotate: -65deg;
+}
+.pepper {
+  --cell: 100% 50%;
+  --size: 9%;
+  --x: 3%;
+  --y: 45%;
+}
+.coriander {
+  --cell: 0% 100%;
+  --size: 7%;
+  --x: 73%;
+  --y: 51%;
+}
+.cherry {
+  --cell: 50% 100%;
+  --size: 5%;
+  --x: 21%;
+  --y: 29%;
+}
+.greenChilli {
+  --cell: 100% 100%;
+  --size: 7%;
+  --x: 80%;
+  --y: 30%;
+  rotate: 25deg;
+}
+@keyframes floatIngredient {
+  from {
+    transform: translate(-5%, -15%) rotate(-14deg);
+  }
+  to {
+    transform: translate(8%, 15%) rotate(14deg);
+  }
+}
+@media (max-width: 740px) {
+  .story .chefSection p {
+    max-width: 76%;
+  }
+  .chefGroup {
+    aspect-ratio: 1.76;
+    padding-inline: 2%;
+  }
+  .staffGarden .onion,
+  .staffGarden .coriander {
+    --y: 63%;
+  }
+  .staffGarden .basil {
+    --y: 58%;
+  }
+  .staffGarden .cherry {
+    --x: 9%;
+    --y: 34%;
+  }
+  .staffGarden .greenChilli {
+    --x: 92%;
+    --y: 35%;
+  }
+  .story .kitchen {
+    gap: 28px;
+  }
+  .story .room {
+    aspect-ratio: 1.35;
+  }
+}
+@media (max-width: 600px) {
+  .portraits {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    gap: 34px;
+  }
+  .founder h3 {
+    margin: 16px 0 7px;
+  }
+  :is(.founders, .hosts section) > h2 {
+    font-size: clamp(26px, 7.9vw, 38px);
+  }
+  :is(.founders, .hosts section) > h2::before,
+  :is(.founders, .hosts section) > h2::after {
+    margin: 0;
+  }
+}
