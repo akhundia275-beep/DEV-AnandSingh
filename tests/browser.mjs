@@ -36,8 +36,13 @@ try {
     assert.equal(await opening.locator('.kindle').count(), 5)
     assert.equal(await page.locator('.hero img').count(), 1)
     assert.equal(await page.locator('#menu article img[src]').count(), 55)
+    const openingTime = await opening.evaluate(el => {
+      const timing = el.getAnimations()[0].effect.getTiming()
+      return {hold:timing.delay, fade:timing.duration}
+    })
+    assert.ok(openingTime.hold >= 2000 && openingTime.fade > 0)
     if (width === 390) await page.touchscreen.tap(8, 8)
-    await opening.waitFor({ state: 'detached', timeout: 2500 })
+    await opening.waitFor({ state: 'detached', timeout: 3500 })
     const fonts = await page.evaluate(async () => {
       await document.fonts.ready
       return [200, 800].map((weight) => document.fonts.check(weight + ' 16px Gilroy', 'BBQ Brothers'))

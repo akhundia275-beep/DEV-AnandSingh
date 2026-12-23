@@ -34,10 +34,17 @@ const startup = `<script>
   }
   if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return
   try {if (sessionStorage.getItem('bbq-welcome')) return; sessionStorage.setItem('bbq-welcome','seen')} catch {}
-  const hide=()=>{document.documentElement.classList.remove('welcome');document.getElementById('intro')?.remove()}
+  const events=['pointerdown','keydown','wheel','touchmove']
+  const hide=()=>{
+    document.documentElement.classList.remove('welcome')
+    document.getElementById('intro')?.remove()
+    document.removeEventListener('animationend',finish)
+    for(const e of events) removeEventListener(e,hide)
+  }
+  const finish=e=>{ if(e.target.classList?.contains('bbqOpening')) hide() }
   document.documentElement.classList.add('welcome')
-  for(const e of ['pointerdown','keydown','wheel','touchmove'])addEventListener(e,hide,{passive:true,once:true})
-  setTimeout(hide,620)
+  for(const e of events) addEventListener(e,hide,{passive:true,once:true})
+  document.addEventListener('animationend',finish)
 })()
 </script>`
 for (const path of ['/', '/about', '/contact', '/cart']) {

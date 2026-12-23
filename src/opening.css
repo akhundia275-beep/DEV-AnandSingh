@@ -10,7 +10,7 @@
   gap: 20px;
   background: radial-gradient(ellipse at center, #542008, #24100a 46%, #140b08);
   color: #ffedcd;
-  animation: serve 180ms 340ms ease-in-out forwards;
+  animation: serve 350ms 2s ease-in-out forwards;
 }
 .openingMark {
   position: relative;
@@ -21,12 +21,12 @@
   width: 100%;
   height: auto;
   filter: drop-shadow(0 5px 20px #ff7b194d);
-  animation: grillToss 390ms var(--easing) both;
+  animation: grillToss 780ms var(--easing) both;
 }
 .openingMark svg {
   margin: 4% 0 0 -15%;
   width: 130%;
-  animation: lightGrill 180ms var(--easing) both;
+  animation: lightGrill 320ms var(--easing) both;
 }
 .openingMark .kindle {
   transform-box: fill-box;
@@ -42,13 +42,13 @@
   background: #ffbf51;
   border-radius: 80% 15%;
   box-shadow: 0 0 8px #ff6d0d;
-  animation: spark 740ms ease-out both;
+  animation: spark 900ms ease-out 2 both;
 }
 .bbqOpening span {
   font-size: clamp(15px, 2.1vw, 20px);
   font-weight: var(--semibold);
   letter-spacing: 0.01em;
-  animation: lightGrill 450ms 240ms var(--easing) both;
+  animation: lightGrill 500ms 480ms var(--easing) both;
 }
 @keyframes grillToss {
   0% {

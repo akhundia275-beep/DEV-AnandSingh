@@ -23,9 +23,12 @@ export function Opening() {
     const dismiss = () => show(false)
     const events = ['keydown', 'pointerdown', 'wheel', 'touchmove']
     events.forEach((type) => window.addEventListener(type, dismiss, { passive: true }))
-    const timeout = window.setTimeout(dismiss, 720)
+    const finish = (event) => {
+      if (event.target.classList?.contains('bbqOpening')) dismiss()
+    }
+    document.addEventListener('animationend', finish)
     return () => {
-      clearTimeout(timeout)
+      document.removeEventListener('animationend', finish)
       events.forEach((type) => window.removeEventListener(type, dismiss))
     }
   }, [visible])
